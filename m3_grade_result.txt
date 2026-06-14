@@ -1,0 +1,32 @@
+PASS[10]: preflight script valid
+PASS[10]: audit script valid
+make: Nothing to be done for 'build'.
+PASS[20]: normal kernel build
+make: Nothing to be done for 'panic'.
+PASS[10]: panic-test kernel build
+readelf -h build/kernel.elf > build/kernel.readelf.header.txt
+readelf -l build/kernel.elf > build/kernel.readelf.programs.txt
+nm -n build/kernel.elf > build/kernel.syms.txt
+objdump -d -Mintel build/kernel.elf > build/kernel.disasm.txt
+grep -q 'ELF64' build/kernel.readelf.header.txt
+grep -q 'Machine:[[:space:]]*Advanced Micro Devices X86-64' build/kernel.readelf.header.txt
+grep -q 'kmain' build/kernel.syms.txt
+grep -q 'kernel_panic_at' build/kernel.syms.txt
+grep -q 'cpu_halt_forever' build/kernel.disasm.txt
+! nm -u build/kernel.elf | grep .
+! nm -u build/kernel.panic.elf | grep .
+grep -q 'kernel_panic_at' build/kernel.disasm.txt
+readelf -S build/kernel.elf | grep -q '.text'
+readelf -S build/kernel.elf | grep -q '.rodata'
+PASS[20]: ELF/disassembly audit
+PASS[10]: panic symbol exists
+PASS[10]: no undefined symbols
+'build/kernel.elf' -> 'evidence/M3/kernel.elf'
+'build/kernel.map' -> 'evidence/M3/kernel.map'
+'build/kernel.readelf.header.txt' -> 'evidence/M3/kernel.readelf.header.txt'
+'build/kernel.readelf.programs.txt' -> 'evidence/M3/kernel.readelf.programs.txt'
+'build/kernel.disasm.txt' -> 'evidence/M3/kernel.disasm.txt'
+'build/kernel.syms.txt' -> 'evidence/M3/kernel.syms.txt'
+PASS: evidence tersimpan di evidence/M3
+PASS[10]: evidence collection
+SCORE=100/100

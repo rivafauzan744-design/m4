@@ -1,6 +1,6 @@
 # M3 evidence manifest
-generated_utc=2026-06-14T10:00:07Z
-commit=5ec867146082537781d4bfe0bcebc8f09c5b58d2
+generated_utc=2026-06-14T10:02:17Z
+commit=c68b5f6da878626b79e261d5e5a111845d0cb8fb
 clang=Ubuntu clang version 21.1.8 (6ubuntu1)
 lld=Ubuntu LLD 21.1.8 (compatible with GNU linkers)
 qemu=QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3)
